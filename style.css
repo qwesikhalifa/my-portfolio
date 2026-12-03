@@ -438,6 +438,32 @@ button.btn {
   .card, .skills-panel, .site-header { background: var(--surface); }
 }
 
+/* ========== CLICKABLE CARDS ========== */
+.card {
+  position: relative;      /* gives the stretched link a boundary */
+  cursor: pointer;
+}
+
+/* The invisible layer that covers the whole card */
+.card-main-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;                /* top, right, bottom, left = 0 */
+  z-index: 1;
+}
+
+/* Other links sit above the layer so they stay separately clickable */
+.card-links a:not(.card-main-link) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keyboard users see a clear focus ring around the whole card */
+.card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.35);
+}
+
 /* ========== 8. RESPONSIVE ==========
    Media query: on screens 700px wide or smaller, stack the About section. */
 @media (max-width: 700px) {
