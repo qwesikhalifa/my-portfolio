@@ -424,6 +424,8 @@ button.btn {
   font-size: 0.95rem;
 }
 
+.grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
 /* ========== SAFETY NETS ========== */
 
 /* Visitors who turned off animations in their OS get a still page */
